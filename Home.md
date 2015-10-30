@@ -38,3 +38,51 @@ Docker image creation & push to remote repository
 - docker push cgshome2/phusion-base-with-vim:1.0.0  // push image to remote repository
 
 
+Docker file
+- cat Dockerfile  // nodejs  [Source: package.json, index.js](https://github.com/GunSik2/docker/tree/master/hello-nodejs)
+
+```
+# consists of base image, layer, command
+FROM    centos:centos6
+
+RUN \
+    rpm -Uvh http://download.fedoraproject.org/pub/epel/6/i386/epel-release-6-8.noarch.rpm 
+RUN \
+    yum install -y npm
+COPY . /src  
+RUN \
+    cd /src; npm install  # install app dependency
+
+EXPOSE 8080
+CMD ["node", "/src/index.js"]
+```
+- docker build -t="cgshome2/hello-nodejs:1.0.0" . // docker build create images from Dockerfile
+- Run daemonizely
+  - docker rm $(docker ps -qa)
+  - docker run -d -p 8080:8080 cgshome2/hello-nodejs:1.0.0  // run container
+  - docker ps -a
+  - docker logs -f <container-id>
+  - docker inspect <container-id>   // to find ip  
+  - curl -i <ip>:8080               // linux
+  - curl $(boot2docker ip):8080     // window & osx
+- Run interactively
+  - docker run -d -p 8080:8080 -t -i --name dev cgshome2/javadev:1.0.0 bash  // run container interactively  
+  - docker attach dev  // access into container
+  - curl -l localhost:8080  
+- cat Dockerfile  // java 
+```
+FROM java:openjdk-7-jdk
+MAINTAINER GunSik
+
+RUN \
+    apt-get update && \
+    echo "===> install maven" \
+    apt-get install -y maven
+
+WORKDIR /code                      # Create a work directory
+COPY pom.xml /code/pom.xml
+COPY src /code/src
+CMD ["mvn", "package"]
+CMD ["mvn", "exec:java"]
+EXPOSE 8080     
+```
