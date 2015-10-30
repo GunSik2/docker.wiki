@@ -86,3 +86,10 @@ CMD ["mvn", "package"]
 CMD ["mvn", "exec:java"]
 EXPOSE 8080     
 ```
+
+Docker file for multiple node provisioning, orchestration, and automation
+- Shutdown docker when app stops
+- Chroot env.
+- Namespaces : process isolation(ipc, uts, mount, pid, network, user)
+- Control groups : resource isolation
+- Container
